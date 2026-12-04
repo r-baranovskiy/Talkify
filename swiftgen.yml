@@ -1,0 +1,18 @@
+strings:
+  inputs:
+    - Packages/TalkifyResources/Sources/TalkifyResources/Resources/Localization/en.lproj/Localizable.strings
+  outputs:
+    - templateName: structured-swift5
+      output: Packages/TalkifyResources/Sources/TalkifyResources/Generated/L10n.swift
+      params:
+        publicAccess: true
+
+xcassets:
+  inputs:
+    - Packages/TalkifyResources/Sources/TalkifyResources/Resources/Assets.xcassets
+  outputs:
+    - templateName: swift5
+      output: Packages/TalkifyResources/Sources/TalkifyResources/Generated/Assets.swift
+      params:
+        enumName: Assets
+        publicAccess: true

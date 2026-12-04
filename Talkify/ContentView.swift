@@ -1,21 +1,21 @@
-//
-//  ContentView.swift
-//  Talkify
-//
-//  Created by Ruslan Baranovskiy on 04.12.2026.
-//
-
 import SwiftUI
+import TalkifyResources
 
-struct ContentView: View {
+struct ContentView: View
+{
+    let sex = 1
     var body: some View {
         VStack {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text(L10n.helloWorld)
         }
         .padding()
+    }
+
+    func sexfsf(){
+        print("")
     }
 }
 

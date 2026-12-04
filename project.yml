@@ -1,0 +1,101 @@
+name: Talkify
+
+configs:
+  Debug: debug
+  Release: release
+
+options:
+  bundleIdPrefix: com.koko6a
+  createIntermediateGroups: true
+  schemePathPrefix: "../"
+  deploymentTarget:
+    iOS: "16.0"
+
+settings:
+  base:
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    DEVELOPMENT_TEAM: X6QCC36TXK
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    SWIFT_VERSION: "5.0"
+
+targets:
+  Talkify:
+    type: application
+    platform: iOS
+    sources:
+      - path: Talkify
+    dependencies:
+      - package: TalkifyResources
+        product: TalkifyResources
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        CURRENT_PROJECT_VERSION: 1
+        ENABLE_PREVIEWS: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        MARKETING_VERSION: 1.0
+        PRODUCT_BUNDLE_IDENTIFIER: com.koko6a.Talkify
+        PRODUCT_NAME: "$(TARGET_NAME)"
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+        TARGETED_DEVICE_FAMILY: "1"
+    postBuildScripts:
+      - name: SwiftLint
+        shell: /bin/sh
+        basedOnDependencyAnalysis: false
+        script: |
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+          if command -v swiftlint >/dev/null 2>&1; then
+              cd "$SRCROOT" && swiftlint lint --quiet
+          else
+              echo "error: SwiftLint not installed. Run 'brew install swiftlint'."
+              exit 1
+          fi
+
+packages:
+  TalkifyResources:
+    path: Packages/TalkifyResources
+
+aggregateTargets:
+  L10Generator:
+    targets: []
+    buildScripts:
+      - name: Generate Localizations
+        showEnvVars: false
+        basedOnDependencyAnalysis: false
+        script: |
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          cd "$SRCROOT" && make localization
+
+schemes:
+  Talkify:
+    build:
+      targets:
+        Talkify: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+  L10Generator:
+    build:
+      targets:
+        L10Generator: all
+    run:
+      config: Debug
