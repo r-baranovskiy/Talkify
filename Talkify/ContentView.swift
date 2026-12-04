@@ -7,7 +7,9 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct ContentView: View
+{
+    let sex = 1
     var body: some View {
         VStack {
             Image(systemName: "globe")
@@ -16,6 +18,10 @@ struct ContentView: View {
             Text("Hello, world!")
         }
         .padding()
+    }
+
+    func sexfsf(){
+        print("")
     }
 }
 
