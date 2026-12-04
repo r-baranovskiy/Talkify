@@ -4,6 +4,7 @@ included:
 excluded:
   - build
   - DerivedData
+  - Talkify/Resources/Localization
   - Talkify/Packages/TalkifyUI/.build
   - Talkify/Packages/TalkifyUI/.swiftpm
 

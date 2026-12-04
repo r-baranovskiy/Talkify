@@ -1,0 +1,6 @@
+strings:
+  inputs:
+    - Talkify/Resources/Localization/en.lproj/Localizable.strings
+  outputs:
+    - templateName: structured-swift5
+      output: Talkify/Resources/Localization/L10n.swift

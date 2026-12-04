@@ -2,6 +2,7 @@
 .DS_Store
 
 # Xcode
+*.xcodeproj/
 build/
 DerivedData/
 *.pbxuser
@@ -26,3 +27,6 @@ xcuserdata/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Generated sources
+Talkify/Resources/Localization/L10n.swift

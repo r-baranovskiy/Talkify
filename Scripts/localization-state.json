@@ -1,0 +1,12 @@
+{
+  "tables": {
+    "Localizable": {
+      "en": [
+        "hello_world"
+      ],
+      "ru": [
+        "hello_world"
+      ]
+    }
+  }
+}
