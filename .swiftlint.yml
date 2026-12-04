@@ -1,10 +1,11 @@
 included:
   - Talkify
+  - Packages
 
 excluded:
   - build
   - DerivedData
-  - Talkify/Resources/Localization
+  - Packages/TalkifyResources/Sources/TalkifyResources/Generated
   - Talkify/Packages/TalkifyUI/.build
   - Talkify/Packages/TalkifyUI/.swiftpm
 

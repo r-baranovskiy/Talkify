@@ -10,7 +10,7 @@ generate: localization
 
 localization:
 	$(PYTHON) Scripts/sync_localizations.py
-	mkdir -p Talkify/Resources/Localization
+	mkdir -p Packages/TalkifyResources/Sources/TalkifyResources/Generated
 	$(SWIFTGEN) config run --config swiftgen.yml
 
 open: generate

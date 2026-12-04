@@ -29,4 +29,4 @@ xcuserdata/
 .swiftpm/
 
 # Generated sources
-Talkify/Resources/Localization/L10n.swift
+Packages/TalkifyResources/Sources/TalkifyResources/Generated/

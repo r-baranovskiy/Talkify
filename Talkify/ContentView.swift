@@ -1,4 +1,5 @@
 import SwiftUI
+import TalkifyResources
 
 struct ContentView: View
 {

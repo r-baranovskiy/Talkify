@@ -3,7 +3,15 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESOURCES = ROOT / "Talkify" / "Resources" / "Localization"
+RESOURCES = (
+    ROOT
+    / "Packages"
+    / "TalkifyResources"
+    / "Sources"
+    / "TalkifyResources"
+    / "Resources"
+    / "Localization"
+)
 STATE_PATH = ROOT / "Scripts" / "localization-state.json"
 ENTRY_PATTERN = re.compile(
     r'^[ \t]*"(?P<key>(?:\\.|[^"\\])*)"[ \t]*=[ \t]*'
